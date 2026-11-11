@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | TULAYTULA</title>
+  <meta name="description" content="Ready-made enterprise digital solutions designed to simplify operations and help your business grow." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Newsreader:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== Page-specific: Products matching reference image ===== */
+
+    /* Hero — centered title over blurred hero background */
+    .hero-products {
+      position: relative;
+      overflow: hidden;
+      background: #f6f8fc;
+    }
+    .hero-products .bg-img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: url('BG Hero.png') center/cover no-repeat;
+      filter: blur(44px) brightness(1.06);
+      transform: scale(1.12);
+    }
+    .hero-products .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 108px 24px 150px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .hero-products h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+    .hero-products p {
+      font-size: 1rem;
+      color: #64748b;
+      margin: 0 0 30px;
+      line-height: 1.6;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-products .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .hero-products .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 24px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .hero-products .btn-primary {
+      background: #0f172a;
+      color: #fff;
+    }
+    .hero-products .btn-primary:hover {
+      background: #1e293b;
+    }
+    .hero-products .btn-outline {
+      background: #fff;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+    }
+    .hero-products .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    /* Common questions — match home page FAQ style */
+    .common-questions {
+      padding: 100px 20px;
+      background: #fff;
+    }
+    .common-questions .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .common-questions .left {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .common-questions .left h2 {
+      font-family: 'Newsreader', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #0B1A3B;
+      margin: 0 0 12px;
+      line-height: 1.15;
+    }
+    .common-questions .left p {
+      font-size: 0.95rem;
+      color: #4A5578;
+      margin: 0;
+      line-height: 1.6;
+      max-width: 470px;
+    }
+    .common-questions .contact-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 24px;
+      padding: 40px 32px;
+      color: #fff;
+      margin-top: 10px;
+    }
+    .common-questions .contact-card h3 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+    .common-questions .contact-card p {
+      color: #cbd5e1;
+      font-size: 0.875rem;
+      margin: 0 0 20px;
+      line-height: 1.6;
+    }
+    .common-questions .contact-card .btn {
+      background: #fff;
+      color: #0f172a;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .common-questions .contact-card .btn:hover {
+      background: #f8fafc;
+    }
+
+    /* Right accordion card — matches home page FAQ */
+    .common-questions .faq-wrap {
+      background: #fff;
+      border: 1px solid #EEF1F8;
+      border-radius: 32px;
+      padding: 20px;
+      box-shadow: 0 4px 24px rgba(15, 30, 80, 0.05);
+    }
+    .common-questions .faq-item {
+      position: relative;
+      padding: 24px 30px;
+      border-radius: 24px;
+      background: transparent;
+      transition: background-color 0.3s ease;
+    }
+    .common-questions .faq-item:not(.open) {
+      border-bottom: 1px solid #EDF0F6;
+    }
+    .common-questions .faq-item.open {
+      background: #F4F6FB;
+      padding-bottom: 28px;
+    }
+    .common-questions .faq-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .common-questions .faq-header-row button {
+      flex: 1;
+      font-family: 'Newsreader', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: #0B1A3B;
+      line-height: 1.3;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+    .common-questions .faq-toggle {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: #F4F6FB;
+      color: #0B1A3B;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    .common-questions .faq-toggle svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+    .common-questions .faq-icon-v {
+      transform-origin: center;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .common-questions .faq-item.open .faq-toggle {
+      background: #0B1A3B;
+      color: #fff;
+    }
+    .common-questions .faq-item.open .faq-icon-v {
+      transform: scaleY(0);
+      opacity: 0;
+    }
+    .common-questions .faq-answer {
+      max-width: 520px;
+      margin-top: 8px;
+      font-family: 'Newsreader', serif;
+      font-size: 16px;
+      color: #4A5578;
+      line-height: 1.5;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding-top 0.3s ease;
+      padding-top: 0;
+    }
+    .common-questions .faq-item.open .faq-answer {
+      max-height: 400px;
+      padding-top: 12px;
+    }
+
+    @media (max-width: 992px) {
+      .common-questions .container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .hero-products h1 {
+        font-size: 2.25rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .hero-products .container {
+        padding: 90px 20px 120px;
+      }
+      .hero-products h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand"><img src="logo.png" alt="Tulaytula logo" /></a>
+
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="why-us.html">Why Us</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="products.html" aria-current="page">Products</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+
+      <a href="#" class="btn-trial">Start free trial &rarr;</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-products">
+    <div class="bg-img"></div>
+    <div class="container">
+      <h1>Powerful Products.</h1>
+      <p>Discover ready-made enterprise digital solutions designed to simplify operations, improve efficiency, and help your business grow with zero architectural friction.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary">Explore Our Services</button>
+        <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common questions -->
+  <section class="common-questions">
+    <div class="container">
+      <div class="left">
+        <h2>Common questions</h2>
+        <p>Everything you need to know about our services, products, and how we work. Explore the answers to help you take the next step with confidence.</p>
+
+        <div class="contact-card">
+          <h3>Have more questions?</h3>
+          <p>Lorem ipsum dolor sit amet consectetur tristique elit nisi mi cursus mauris urna vitae at tempus blandit tempor.</p>
+          <button class="btn">Contact support team ✉</button>
+        </div>
+      </div>
+
+      <div class="faq-wrap">
+        <div class="faq-item open">
+          <div class="faq-header-row">
+            <button aria-expanded="true" aria-controls="pq-answer-1">What makes Tulaytula different?</button>
+            <div class="faq-toggle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line class="faq-icon-h" x1="5" y1="12" x2="19" y2="12"></line>
+                <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+              </svg>
+            </div>
+          </div>
+          <div class="faq-answer" id="pq-answer-1" role="region">
+            We combine technical expertise, flexible collaboration, and business-focused thinking to deliver digital solutions that match your goals and needs.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-header-row">
+            <button aria-expanded="false" aria-controls="pq-answer-2">Can I hire individual professionals or a full team?</button>
+            <div class="faq-toggle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line class="faq-icon-h" x1="5" y1="12" x2="19" y2="12"></line>
+                <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+              </svg>
+            </div>
+          </div>
+          <div class="faq-answer" id="pq-answer-2" role="region">
+            Yes, you can hire either individual specialists or a full dedicated team based on your project needs.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-header-row">
+            <button aria-expanded="false" aria-controls="pq-answer-3">Do you build custom software solutions?</button>
+            <div class="faq-toggle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line class="faq-icon-h" x1="5" y1="12" x2="19" y2="12"></line>
+                <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+              </svg>
+            </div>
+          </div>
+          <div class="faq-answer" id="pq-answer-3" role="region">
+            Absolutely. We build bespoke software tailored to your business workflows, and also offer ready-made product solutions.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-header-row">
+            <button aria-expanded="false" aria-controls="pq-answer-4">What types of digital products do you offer?</button>
+            <div class="faq-toggle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line class="faq-icon-h" x1="5" y1="12" x2="19" y2="12"></line>
+                <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+              </svg>
+            </div>
+          </div>
+          <div class="faq-answer" id="pq-answer-4" role="region">
+            Yes, alongside custom development we provide ready-made digital products designed to support different business needs.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-header-row">
+            <button aria-expanded="false" aria-controls="pq-answer-5">How do I choose the right service?</button>
+            <div class="faq-toggle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line class="faq-icon-h" x1="5" y1="12" x2="19" y2="12"></line>
+                <line class="faq-icon-v" x1="12" y1="5" x2="12" y2="19"></line>
+              </svg>
+            </div>
+          </div>
+          <div class="faq-answer" id="pq-answer-5" role="region">
+            We start with a discovery call to understand your goals, then recommend the right service or team for your project.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo"><img src="logo.png" alt="Tulaytula logo" /></a>
+          <p>Lorem ipsum dolor sit amet consectetur sed eleifend ultrices sed eget.</p>
+          <div class="contact-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <strong>Leave us a message</strong>
+              <small>info@tulaytula.com</small>
+            </div>
+          </div>
+          <div class="footer-smart-support">
+            <h3>Get started with smart support</h3>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Main pages</h4>
+            <ul>
+              <li><a href="index.html">Home V1</a></li>
+              <li><a href="portfolio.html">Portfolio</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Home pages</h4>
+            <ul>
+              <li><a href="#">Home V1</a></li>
+              <li><a href="#">Home V1</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Careers</h4>
+            <ul>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Careers</h4>
+            <ul>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-left">
+          <p>Copyright Tulaytula &nbsp;|&nbsp; Designed by BRIX Templates &nbsp;-&nbsp; Powered by Webflow</p>
+        </div>
+        <div class="footer-right">
+          <div class="newsletter">
+            <input type="email" placeholder="Enter your email" />
+            <button>Subscribe &rarr;</button>
+          </div>
+          <div class="socials">
+            <a href="#">X</a>
+            <a href="#">in</a>
+            <a href="#">&#128279;</a>
+            <a href="#">&#128111;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+/* ========================================
+   TULAYTULA - Coming Soon page
+   New classes prefixed "cs-".
+   Reused: .nf-footer (from 404 page), navbar markup (from index.html)
+   Global tokens: --navy, --text-muted, --bg-soft
+   ======================================== */
+
+:root {
+  --navy: #0B1A3B;
+  --text-muted: #4A5578;
+  --bg-soft: #F6F8FC;
+}
+
+.cs-hero {
+  position: relative;
+  overflow-x: clip;
+  margin: 0 20px;
+  border-radius: 48px;
+  min-height: min(calc(100vh - 140px), 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 80px;
+  background-image: url('../BG Hero.png');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+/* Decorative overlay: top fades to white so the lower blue bands show through */
+.cs-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #fff 0%, rgba(255, 255, 255, 0.92) 30%, rgba(255, 255, 255, 0) 62%);
+}
+
+.cs-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.cs-hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(44px, 6.5vw, 96px);
+  font-weight: 400;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0 0 24px;
+}
+
+/* Countdown */
+.cs-countdown {
+  margin-top: 48px;
+  display: flex;
+  gap: 64px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cs-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cs-digits {
+  display: flex;
+  gap: 18px;
+}
+
+.cs-digit {
+  width: 96px;
+  height: 152px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(11, 26, 59, 0.28);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.15s ease;
+}
+
+.cs-digit svg {
+  height: 58%;
+  width: auto;
+  display: block;
+}
+
+.cs-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(18px, 2.6vw, 38px);
+  font-weight: 400;
+  color: #0B1A3B;
+  margin-top: 24px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Reused footer card from the 404 page (.nf-footer) */
+.nf-footer {
+  margin: 0 20px 20px;
+  background: #F6F8FC;
+  border-radius: 48px;
+  padding: 48px 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+.nf-footer::before {
+  content: none;
+}
+
+.nf-logo {
+  width: 180px;
+  height: auto;
+  display: block;
+}
+
+.nf-copy {
+  font-family: 'Newsreader', serif;
+  font-size: 16px;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+  flex: 1;
+}
+
+.nf-socials {
+  display: flex;
+  gap: 20px;
+}
+
+.nf-social {
+  width: 22px;
+  height: 22px;
+  color: var(--navy);
+  display: block;
+  transition: color 0.2s ease;
+}
+
+.nf-social svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  display: block;
+}
+
+.nf-social:hover {
+  color: var(--primary-blue, #3b82f6);
+}
+
+.nf-social:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ===== Navbar (match the 404 page) ===== */
+.navbar .nav-menu {
+  gap: 32px;
+}
+
+/* Chevron-down SVG replaces the triangle indicators on Services / Products */
+.navbar .dropdown > a::after {
+  display: none;
+}
+.navbar .dropdown > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.navbar .dropdown > a svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+/* Navy logo (same file as the footer) in the navbar brand */
+.navbar .nav-brand {
+  font: inherit;
+  color: inherit;
+}
+.navbar .nav-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+/* Start free trial: serif, regular weight, compact size, centered text + arrow */
+.navbar .btn-trial {
+  font-family: 'Newsreader', serif;
+  font-weight: 400;
+  font-size: 13px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.navbar .btn-trial svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .cs-digit {
+    width: 72px;
+    height: 116px;
+  }
+  .cs-countdown {
+    gap: 36px;
+  }
+  .cs-label {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 860px) {
+  .cs-hero {
+    min-height: 640px;
+  }
+  .cs-hero h1 {
+    font-size: 56px;
+  }
+  .nf-footer {
+    padding: 32px 24px;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .cs-hero {
+    border-radius: 32px;
+    margin: 0 12px;
+    padding: 60px 12px 80px;
+  }
+  .cs-hero h1 {
+    font-size: 40px;
+  }
+  .cs-countdown {
+    gap: 14px;
+  }
+  .cs-digit {
+    width: 48px;
+    height: 76px;
+  }
+  .cs-digits {
+    gap: 8px;
+  }
+  .cs-digit svg {
+    height: 40px;
+  }
+  .cs-label {
+    font-size: 14px;
+    margin-top: 24px;
+  }
+  .nf-footer {
+    border-radius: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-digit {
+    transition: none;
+  }
+}

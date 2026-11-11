@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TULAYTULA | Building What's Next in Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Page-specific overrides to match image 3 exactly */
+    .hero {
+      background: #f8fafc;
+      padding: 60px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(to bottom, transparent, #cbd5e1);
+      z-index: 1;
+    }
+    .hero .container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+    .hero-content h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .hero-content p {
+      font-size: 0.95rem;
+      color: #64748b;
+      max-width: 600px;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .hero-actions .btn-primary {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+    .hero-actions .btn-outline {
+      background: #fff;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      padding: 10px 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+
+    /* Vision / Expertise section */
+    .vision-section {
+      padding: 50px 0 20px;
+    }
+    .vision-text {
+      max-width: 560px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+    .vision-text p {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.3;
+      margin: 0 0 10px;
+    }
+    .vision-text p span {
+      display: block;
+    }
+
+    .solution-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .solution-card {
+      border-radius: 12px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .solution-card.dark {
+      background: #0f172a;
+      color: #fff;
+    }
+    .solution-card.light {
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    .solution-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .solution-card .sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.8;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Values section */
+    .values-section {
+      background: #f8fafc;
+      padding: 50px 0 40px;
+    }
+    .values-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      max-width: 1000px;
+      margin: 0 auto 40px;
+    }
+    .values-header .left h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 0 8px;
+    }
+    .values-header .left p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin: 0;
+      max-width: 400px;
+      line-height: 1.5;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .value-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .value-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .value-item span {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    /* Steps / Testimonials section */
+    .steps-section {
+      padding: 60px 0 40px;
+    }
+    .steps-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+    .steps-header h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 0 10px;
+    }
+    .steps-header p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .testimonials-wrap {
+      display: flex;
+      justify-content: center;
+      gap: -40px;
+      padding: 0 40px;
+    }
+    .testimonial-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      max-width: 320px;
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+      position: relative;
+      z-index: 1;
+    }
+    .testimonial-card:nth-child(2) {
+      z-index: 3;
+      background: #0f172a;
+      color: #fff;
+      transform: rotate(-2deg);
+      margin-top: 20px;
+    }
+    .testimonial-card:nth-child(3) {
+      z-index: 2;
+      background: #a78bfa;
+      color: #fff;
+      transform: rotate(2deg);
+      margin-top: -20px;
+    }
+    .testimonial-card p {
+      font-size: 0.9rem;
+      color: inherit;
+      margin: 0 0 24px;
+      line-height: 1.5;
+      opacity: 0.95;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .testimonial-author img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+    .testimonial-author div {
+      font-size: 0.8rem;
+    }
+    .testimonial-author div strong {
+      display: block;
+      color: #fff;
+    }
+    .testimonial-card:nth-child(2) p,
+    .testimonial-card:nth-child(3) p {
+      color: #fff;
+    }
+
+    /* FAQ section */
+    .faq-section {
+      background: #f8fafc;
+      padding: 50px 0 40px;
+    }
+    .faq-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+    .faq-header h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 0 10px;
+    }
+    .faq-header p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin: 0;
+    }
+    .faq-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      max-width: 700px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-item:hover {
+      background: #f8fafc;
+    }
+    .faq-item span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .faq-item .plus {
+      width: 24px;
+      height: 24px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1e293b;
+      flex-shrink: 0;
+    }
+
+    /* CTA section */
+    .cta-section {
+      padding: 60px 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+    .cta-content {
+      text-align: center;
+      color: #fff;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .cta-content h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .cta-content p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin: 0 0 24px;
+      line-height: 1.5;
+    }
+
+    /* Responsive adjustments for image 3 layout */
+    @media (max-width: 992px) {
+      .solution-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .testimonials-wrap {
+        gap: -20px;
+        padding: 0 20px;
+      }
+      .testimonial-card {
+        max-width: 260px;
+        padding: 20px;
+      }
+    }
+    @media (max-width: 768px) {
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+      .testimonials-wrap {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 0;
+      }
+      .testimonial-card:nth-child(2),
+      .testimonial-card:nth-child(3) {
+        transform: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand"><img src="logo.png" alt="Tulaytula logo" /></a>
+
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="why-us.html">Why Us</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+
+      <a href="#" class="btn-trial">Start free trial &rarr;</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Building What's Next in Technology.</h1>
+        <p>We bring together skilled talent, innovative software solutions, and ready-made products to turn your ideas into reality.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary">Explore Our Services</a>
+          <a href="#" class="btn btn-outline">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Your Vision, Our Expertise -->
+  <section class="vision-section">
+    <div class="container">
+      <div class="vision-text">
+        <p><span>Your Vision, Our Expertise,</span><span>Smarter Digital Solutions.</span></p>
+      </div>
+
+      <div class="solution-cards">
+        <div class="solution-card dark">
+          <h3>Smart</h3>
+          <p class="sub">Technology<br/>Built around your business</p>
+        </div>
+        <div class="solution-card light">
+          <h3>Flexible</h3>
+          <p class="sub">Teams<br/>Take the scale with you</p>
+        </div>
+        <div class="solution-card dark">
+          <h3>End-to-End</h3>
+          <p class="sub">Development<br/>Complete software solutions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values-section">
+    <div class="container">
+      <div class="values-header">
+        <div class="left">
+          <h2>The values behind our platform</h2>
+          <p>At Tulaytula, we believe great technology starts with understanding people. Our culture blends innovation, quality, and human values.</p>
+        </div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-item"><div class="value-dot" style="background:#3b82f6;"></div><span>Accuracy</span></div>
+        <div class="value-item"><div class="value-dot" style="background:#a78bfa;"></div><span>Innovation</span></div>
+        <div class="value-item"><div class="value-dot" style="background:#22d3ee;"></div><span>Speed</span></div>
+        <div class="value-item"><div class="value-dot" style="background:#818cf8;"></div><span>Clarity</span></div>
+        <div class="value-item"><div class="value-dot" style="background:#f472b6;"></div><span>Trust</span></div>
+        <div class="value-item"><div class="value-dot" style="background:#34d399;"></div><span>Scalability</span></div>
+        <div class="value-item"><div class="value-dot" style="background:#fbbf24;"></div><span>Excellence</span></div>
+        <div class="value-item"><div class="value-dot" style="background:#38bdf8;"></div><span>Efficiency</span></div>
+        <div class="value-item"><div class="value-dot" style="background:#c084fc;"></div><span>Communication</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get started in 3 simple steps -->
+  <section class="steps-section">
+    <div class="container">
+      <div class="steps-header">
+        <h2>Get started in 3 simple steps</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+
+      <div class="testimonials-wrap">
+        <div class="testimonial-card">
+          <p>"Working with Tulaytula transformed our digital presence. Their expertise in web development and design was exactly what we needed to build our platform from scratch."</p>
+          <div class="testimonial-author">
+            <img src="https://ui-avatars.com/api/?name=Mike+Carter&background=0f172a&color=fff" alt="Mike Carter" />
+            <div>
+              <strong>Mike Carter</strong>
+              <span>Business Founder</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p>"From planning to delivery, the process was smooth and collaborative. They truly understood our business goals and delivered beyond our expectations."</p>
+          <div class="testimonial-author">
+            <img src="https://ui-avatars.com/api/?name=Sarah+Khan&background=3b82f6&color=fff" alt="Sarah Khan" />
+            <div>
+              <strong>Sarah Khan</strong>
+              <span>Product Manager</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p>"Their team handled everything from concept to launch. Professional, timely, and technically excellent. Highly recommend for any enterprise project."</p>
+          <div class="testimonial-author">
+            <img src="https://ui-avatars.com/api/?name=David+Ross&background=a78bfa&color=fff" alt="David Ross" />
+            <div>
+              <strong>David Ross</strong>
+              <span>Startup Founder, CEO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-header">
+        <h2>Frequently asked questions</h2>
+        <p>Find answers to common questions about our services, solutions, and how we work.</p>
+      </div>
+
+      <div class="faq-card">
+        <div class="faq-item open">
+          <span>What services does Tulaytula offer?</span>
+          <div class="plus">&#43;</div>
+        </div>
+        <div class="faq-item">
+          <span>Can I hire individual professionals or an entire team?</span>
+          <div class="plus">&#43;</div>
+        </div>
+        <div class="faq-item">
+          <span>Do you develop custom software from scratch?</span>
+          <div class="plus">&#43;</div>
+        </div>
+        <div class="faq-item">
+          <span>Do you offer ready-made software products?</span>
+          <div class="plus">&#43;</div>
+        </div>
+        <div class="faq-item">
+          <span>How does the outsourcing process work?</span>
+          <div class="plus">&#43;</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Let's Build Something Great Together.</h2>
+        <p>Start your next project with our expert team. Book a free consultation today.</p>
+        <a href="#" class="btn btn-white">Hire an expert &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo"><img src="logo.png" alt="Tulaytula logo" /></a>
+          <p>Lorem ipsum dolor sit amet consectetur sed eleifend ultrices sed eget.</p>
+          <div class="contact-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <strong>Leave us a message</strong>
+              <small>info@tulaytula.com</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Main pages</h4>
+          <ul>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4></h4>
+          <ul>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+            <li><a href="#">Home V1</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Utility pages</h4>
+          <ul>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4></h4>
+          <ul>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-left">
+          <p>Copyright Tulaytula &nbsp;|&nbsp; Designed by BRIX Templates &nbsp;-&nbsp; Powered by Webflow</p>
+        </div>
+        <div class="footer-right">
+          <div class="newsletter">
+            <input type="email" placeholder="Enter your email" />
+            <button>Subscribe &rarr;</button>
+          </div>
+          <div class="socials">
+            <a href="#">X</a>
+            <a href="#">in</a>
+            <a href="#">&#128279;</a>
+            <a href="#">&#128111;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

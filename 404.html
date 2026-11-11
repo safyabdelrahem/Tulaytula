@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - Page Not Found | TULAYTULA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Newsreader:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* ===== 404 Page — restyled to match reference (new classes prefixed nf-) ===== */
+      .nf-hero {
+        position: relative;
+        overflow-x: clip;
+        padding: 120px 20px 160px;
+        text-align: center;
+        min-height: 780px;
+        background: #ffffff;
+      }
+
+      .nf-glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .nf-blob {
+        position: absolute;
+        border-radius: 50%;
+      }
+
+      .nf-blob-left {
+        width: 560px;
+        height: 560px;
+        left: 50%;
+        top: 40px;
+        margin-left: -620px;
+        background: radial-gradient(circle, #CDEFFF 0%, #E3F6FF 40%, transparent 70%);
+        filter: blur(40px);
+      }
+
+      .nf-blob-right {
+        width: 680px;
+        height: 680px;
+        left: 50%;
+        top: 0px;
+        margin-left: -190px;
+        background: radial-gradient(circle, rgba(170, 181, 205, 0.9) 0%, rgba(205, 212, 228, 0.7) 45%, transparent 72%);
+        filter: blur(40px);
+      }
+
+      .nf-code {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 500;
+        font-size: clamp(160px, 26vw, 380px);
+        line-height: 0.8;
+        color: #fff;
+        letter-spacing: -0.04em;
+        position: relative;
+        z-index: 1;
+        user-select: none;
+        margin: 0;
+      }
+
+      .nf-hero h1,
+      .nf-hero p,
+      .nf-btn {
+        position: relative;
+        z-index: 1;
+      }
+
+      .nf-hero h1 {
+        font-family: 'Newsreader', serif;
+        font-size: clamp(36px, 4.5vw, 64px);
+        font-weight: 400;
+        color: #0B1A3B;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: -50px 0 0;
+        max-width: 900px;
+        margin-inline: auto;
+      }
+
+      .nf-hero p {
+        font-family: 'Newsreader', serif;
+        font-size: 18px;
+        color: #4A5578;
+        max-width: 520px;
+        margin: 12px auto 0;
+        line-height: 1.5;
+        text-wrap: balance;
+      }
+
+      .nf-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 28px;
+        background: #0B1A3B;
+        color: #fff;
+        font-family: 'Newsreader', serif;
+        font-weight: 400;
+        font-size: 18px;
+        padding: 20px 40px;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(11, 26, 59, 0.25);
+        text-decoration: none;
+        transition: transform 0.2s ease;
+      }
+
+      .nf-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        display: block;
+      }
+
+      .nf-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .nf-btn:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 4px;
+      }
+
+      /* ===== Footer (light rounded card) ===== */
+      .nf-footer {
+        margin: 0 20px 20px;
+        background: #F6F8FC;
+        border-radius: 48px;
+        padding: 48px 100px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        overflow: visible;
+      }
+      .nf-footer::before {
+        content: none;
+      }
+
+      .nf-logo {
+        width: 180px;
+        height: auto;
+        display: block;
+      }
+
+      .nf-copy {
+        font-family: 'Newsreader', serif;
+        font-size: 16px;
+        color: #4A5578;
+        text-align: center;
+        margin: 0;
+        flex: 1;
+      }
+
+      .nf-socials {
+        display: flex;
+        gap: 20px;
+      }
+
+      .nf-social {
+        width: 22px;
+        height: 22px;
+        color: #0B1A3B;
+        display: block;
+        transition: color 0.2s ease, transform 0.2s ease;
+      }
+
+      .nf-social svg {
+        width: 100%;
+        height: 100%;
+        fill: currentColor;
+        display: block;
+      }
+
+      .nf-social:hover {
+        color: var(--primary-blue);
+      }
+
+      .nf-social:focus-visible {
+        outline: 2px solid #0B1A3B;
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      /* ===== Navbar tweaks (this page only — chevron SVG replaces triangle indicators) ===== */
+      .navbar .dropdown > a::after {
+        display: none;
+      }
+      .navbar .dropdown > a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .navbar .dropdown > a svg {
+        width: 14px;
+        height: 14px;
+        display: block;
+      }
+      /* Navy logo (same file as footer) in the navbar brand */
+      .nav-logo {
+        display: block;
+        height: 40px;
+        width: auto;
+      }
+      /* Start free trial button: serif, regular weight, SVG arrow */
+      .navbar .btn-trial {
+        font-family: 'Newsreader', serif;
+        font-weight: 400;
+        font-size: 16px;
+        padding: 10px 20px;
+      }
+      .navbar .btn-trial svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+      .nav-menu li a:focus-visible {
+        outline: 2px solid var(--text-dark);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      /* ===== Responsive ===== */
+      @media (max-width: 860px) {
+        .nf-hero {
+          padding: 80px 20px 120px;
+        }
+        .nf-hero h1 {
+          font-size: 44px;
+        }
+        .nf-blob-left,
+        .nf-blob-right {
+          transform: scale(0.7);
+        }
+        .nf-footer {
+          padding: 32px 24px;
+          flex-direction: column;
+          text-align: center;
+          align-items: center;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .nf-hero h1 {
+          font-size: 34px;
+        }
+        .nf-hero p {
+          font-size: 16px;
+        }
+        .nf-btn {
+          padding: 16px 28px;
+        }
+        .nf-footer {
+          border-radius: 32px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .nf-btn,
+        .nf-social {
+          transition: none;
+        }
+        .nf-btn:hover,
+        .nf-social:hover {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Navbar (existing HTML and routing kept; triangle indicators replaced with chevron SVG) -->
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="nav-brand"><img src="logo.png" alt="Tulaytula logo" class="nav-logo" /></a>
+
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="why-us.html">Why Us</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+
+        <a href="#" class="btn-trial">
+          Start free trial
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </nav>
+
+    <!-- 404 Hero -->
+    <section class="nf-hero">
+      <div class="nf-glow" aria-hidden="true">
+        <div class="nf-blob nf-blob-left" aria-hidden="true"></div>
+        <div class="nf-blob nf-blob-right" aria-hidden="true"></div>
+      </div>
+      <div class="nf-code" aria-hidden="true">404</div>
+      <h1>Oops! This Page Doesn't Exist.</h1>
+      <p>The page you're looking for may have been moved, deleted, or is temporarily unavailable. Let's get you back on track.</p>
+      <a class="nf-btn" href="index.html">
+        Go back to Homepage
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </section>
+
+    <!-- Footer (light rounded card) -->
+    <footer class="nf-footer">
+      <img src="logo.png" alt="TULAYTULA" class="nf-logo" width="180" />
+      <p class="nf-copy">Copyright © tulaytula | Designed by BRIX Templates – Powered by Webflow</p>
+      <div class="nf-socials" aria-label="Socials">
+        <a href="#" class="nf-social" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 14 10l4.3 4.3-1.4 1.4L12.6 11.4 8.3 15.7l-1.4-1.4L11.4 8.6 7.1 4.3l1.4-1.4L12.6 7.1 15.7 2.9l1.4 1.4z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="nf-social" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 6V4h1V5.5h1V4h1V6z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="nf-social" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-5.5 0-10 4.5-10 10 0 4 2.5 7.5 6.5 9v-6.5c-1-.2-2.2-.5-2.2-.5-.9-.8-2.2-1-2.2-1-.4-.8.1-.8.1-.8 1.5 0 2.3 1.5 2.3 1.5 1.3 2.2 3.5 1.6 4.2 1.2.2-.9.5-1.5.9-2.2-2-.3-4-1.2-4-5 0-1 .3-2 1-2.5 0-.3-.4-.9 0-1.8 0 0 .8-.3 2.5 1 1 0 2-.1 2.8-.3 1-.2 2-.2 2.8-.2 1.8-.5 3.2-.6 3.6-.4-.4-.7-1-.2-1.3.3 0 2-1 3 1 1 0 2-.1 2.8-.2C19 15 21 11.5 21 8c0-5.5-4.5-10-10-10z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="nf-social" aria-label="Discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1 6.5c-.7 0-1.3.5-1.3 1.2s.6 1.2 1.3 1.2 1.3-.5 1.3-1.2-.6-1.2-1.3-1.2zm-5 0c-.7 0-1.3.5-1.3 1.2s.6 1.2 1.3 1.2 1.3-.5 1.3-1.2-.6-1.2-1.3-1.2zm5-2c-.7 0-1.3.5-1.3 1.2s.6 1.2 1.3 1.2 1.3-.5 1.3-1.2-.6-1.2-1.3-1.2z" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      (function() {
+        const toggle = document.querySelector('.nav-toggle');
+        const menu = document.querySelector('.nav-menu');
+        if (toggle && menu) {
+          toggle.addEventListener('click', () => {
+            const expanded = toggle.getAttribute('aria-expanded') === 'true';
+            toggle.setAttribute('aria-expanded', !expanded);
+            menu.classList.toggle('active');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
