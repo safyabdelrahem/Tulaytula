@@ -184,7 +184,7 @@ p {
   gap: 8px;
 }
 .nav-brand img {
-  height: 40px;
+  height: 28px;
   width: auto;
   display: block;
 }
@@ -802,7 +802,7 @@ footer .container {
 
 .footer-cols {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 40px;
 }
 
@@ -874,6 +874,13 @@ footer .container {
 
 .socials a:hover {
   background: var(--primary-blue);
+}
+
+.socials a svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+  fill: currentColor;
 }
 
 .newsletter {
@@ -952,6 +959,11 @@ footer .container {
   .footer-top {
     grid-template-columns: 1fr;
     gap: 30px;
+  }
+
+  .footer-cols {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
   }
   
   .footer-brand .contact-card {
