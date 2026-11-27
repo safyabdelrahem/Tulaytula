@@ -54,12 +54,17 @@ body {
 /* Left: stacked glass panel */
 .ct-panel {
   position: relative;
-  border-radius: 40px;
+  border-radius: 32px;
   height: 650px;
   width: 100%;
   overflow: hidden;
-  background: linear-gradient(135deg, #E9EEFB 0%, #C9D6F2 40%, #4F6290 100%);
+  background: #E9EEFB url('../contactImage.png') center / cover no-repeat;
   box-shadow: 0 24px 48px rgba(15, 30, 80, 0.08);
+}
+/* The bands and glows are already part of contactImage.png */
+.ct-band,
+.ct-glow {
+  display: none;
 }
 
 .ct-band {
@@ -99,7 +104,7 @@ body {
   left: 80px;
   top: 58px;
   width: 74%;
-  height: 530px;
+  height: 560px;
   border-radius: 32px;
   padding: 40px;
   background: #ffffff;
@@ -132,22 +137,22 @@ body {
 }
 
 .ct-social {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 6px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 .ct-social svg {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   fill: #fff;
   display: block;
 }
 .ct-social-x { background: #000000; }
-.ct-social-linkedin { background: #0A66C2; }
-.ct-social-discord { background: #5865F2; }
+.ct-social-linkedin { background: #1F2937; }
+.ct-social-discord { background: #1F2937; }
 .ct-social-github { background: #24292F; }
 
 .ct-contact-row {
@@ -175,6 +180,7 @@ body {
 }
 .ct-icon-mail { background: linear-gradient(135deg, var(--blue-accent), var(--navy)); }
 .ct-icon-chat { background: #EAF0FF; }
+.ct-icon-chat svg { fill: var(--blue-accent); }
 
 .ct-texts {
   display: flex;
@@ -189,8 +195,9 @@ body {
 }
 
 .ct-link {
-  font: 600 15px/1 'Montserrat', sans-serif;
+  font: 600 17px/1.2 'Newsreader', serif;
   color: var(--navy);
+  overflow-wrap: anywhere;
 }
 .ct-link:hover {
   text-decoration: underline;
@@ -265,6 +272,7 @@ body {
 
 .ct-submit {
   margin-top: 4px;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -272,8 +280,8 @@ body {
   color: #fff;
   border: none;
   border-radius: 12px;
-  padding: 14px 24px;
-  font: 600 16px/1 'Montserrat', sans-serif;
+  padding: 18px 12px;
+  font: 600 15px/1 'Montserrat', sans-serif;
   cursor: pointer;
 }
 .ct-submit svg {
@@ -657,7 +665,10 @@ body {
 /* ================= Responsive ================= */
 @media (max-width: 1024px) {
   .ct-contact { padding: 30px 0 80px; }
-  .ct-contact-grid { gap: 40px; }
+  .ct-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
   .ct-panel { height: 560px; }
   .ct-card {
     left: 56px;
@@ -728,6 +739,17 @@ body {
   }
   .ct-footer-links {
     grid-template-columns: 1fr;
+  }
+  .ct-newsletter {
+    flex-direction: column;
+  }
+  .ct-newsletter input {
+    min-width: 0;
+    width: 100%;
+  }
+  .ct-newsletter-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 

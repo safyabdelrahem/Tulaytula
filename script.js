@@ -38,14 +38,18 @@ function initFAQ() {
       const item = btn.closest('.faq-item');
       const isOpen = item.classList.contains('open');
 
-      // Close all items in same accordion (only one open at a time)
-      document.querySelectorAll('.faq-item').forEach((el) => {
+      // Close all items in the same accordion (only one open at a time)
+      const card = btn.closest('.site-faq-card') || document;
+      card.querySelectorAll('.faq-item').forEach((el) => {
         el.classList.remove('open');
+        const control = el.querySelector('.faq-header-row button');
+        if (control) control.setAttribute('aria-expanded', 'false');
       });
 
       // Toggle current item
       if (!isOpen) {
         item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
       }
     });
   });

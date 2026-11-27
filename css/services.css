@@ -390,8 +390,11 @@
     align-items: flex-start;
     gap: 20px;
   }
+  .sv-hero h1 { font-size: 32px; }
   .sf-actions {
     width: 100%;
+    flex-direction: column;
+    gap: 12px;
   }
   .sf-btn {
     width: 100%;

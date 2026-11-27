@@ -282,7 +282,7 @@
     <!-- Navbar (existing HTML and routing kept; triangle indicators replaced with chevron SVG) -->
     <nav class="navbar">
       <div class="container">
-        <a href="index.html" class="nav-brand"><img src="logo.png" alt="Tulaytula logo" class="nav-logo" /></a>
+        <a href="index.html" class="nav-brand"><img src="logo-dark.png" alt="Tulaytula logo" class="nav-logo" /></a>
 
         <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
 
@@ -319,7 +319,7 @@
 
     <!-- Footer (light rounded card) -->
     <footer class="nf-footer">
-      <img src="logo.png" alt="TULAYTULA" class="nf-logo" width="180" />
+      <img src="logo-dark.png" alt="TULAYTULA" class="nf-logo" width="180" />
       <p class="nf-copy">© 2026 Tulaytula. All rights reserved.</p>
       <div class="nf-socials" aria-label="Socials">
         <a href="#" class="nf-social" aria-label="X">
@@ -338,18 +338,5 @@
     </footer>
 
     <script src="script.js"></script>
-    <script>
-      (function() {
-        const toggle = document.querySelector('.nav-toggle');
-        const menu = document.querySelector('.nav-menu');
-        if (toggle && menu) {
-          toggle.addEventListener('click', () => {
-            const expanded = toggle.getAttribute('aria-expanded') === 'true';
-            toggle.setAttribute('aria-expanded', !expanded);
-            menu.classList.toggle('active');
-          });
-        }
-      })();
-    </script>
   </body>
 </html>

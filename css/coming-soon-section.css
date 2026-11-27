@@ -1,0 +1,158 @@
+/* ========================================
+   TULAYTULA - Coming Soon section (embedded)
+   Scoped to .products-coming so it can be used
+   inside another page without touching its navbar/footer.
+   ======================================== */
+
+.products-coming {
+  position: relative;
+  background: #fff;
+}
+
+.products-coming .cs-hero {
+  position: relative;
+  overflow-x: clip;
+  margin: 0 20px;
+  border-radius: 48px;
+  min-height: min(calc(100vh - 140px), 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 80px;
+  background-image: url('../BG Hero.png');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.products-coming .cs-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #fff 0%, rgba(255, 255, 255, 0.92) 30%, rgba(255, 255, 255, 0) 62%);
+}
+
+.products-coming .cs-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.products-coming .cs-hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(44px, 6.5vw, 96px);
+  font-weight: 400;
+  color: #0B1A3B;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0 0 24px;
+}
+
+.products-coming .cs-countdown {
+  margin-top: 48px;
+  display: flex;
+  gap: 64px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.products-coming .cs-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.products-coming .cs-digits {
+  display: flex;
+  gap: 18px;
+}
+
+.products-coming .cs-digit {
+  width: 96px;
+  height: 152px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(11, 26, 59, 0.28);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.15s ease;
+}
+
+.products-coming .cs-digit svg {
+  height: 58%;
+  width: auto;
+  display: block;
+}
+
+.products-coming .cs-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(18px, 2.6vw, 38px);
+  font-weight: 400;
+  color: #0B1A3B;
+  margin-top: 24px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .products-coming .cs-digit {
+    width: 72px;
+    height: 116px;
+  }
+  .products-coming .cs-countdown {
+    gap: 36px;
+  }
+  .products-coming .cs-label {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 860px) {
+  .products-coming .cs-hero {
+    min-height: 640px;
+  }
+  .products-coming .cs-hero h1 {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 560px) {
+  .products-coming .cs-hero {
+    border-radius: 32px;
+    margin: 0 12px;
+    padding: 60px 12px 80px;
+  }
+  .products-coming .cs-hero h1 {
+    font-size: 40px;
+  }
+  .products-coming .cs-countdown {
+    gap: 14px;
+  }
+  .products-coming .cs-digit {
+    width: 48px;
+    height: 76px;
+  }
+  .products-coming .cs-digits {
+    gap: 8px;
+  }
+  .products-coming .cs-digit svg {
+    height: 40px;
+  }
+  .products-coming .cs-label {
+    font-size: 14px;
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .products-coming .cs-digit {
+    transition: none;
+  }
+}
