@@ -864,7 +864,7 @@ footer .container {
   height: 28px;
   border-radius: 6px;
   background: #334155;
-  color: #fff;
+  color: #64748b;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -874,6 +874,7 @@ footer .container {
 
 .socials a:hover {
   background: var(--primary-blue);
+  color: var(--primary-blue);
 }
 
 .socials a svg {

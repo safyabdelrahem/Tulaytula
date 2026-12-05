@@ -137,23 +137,23 @@ body {
 }
 
 .ct-social {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 .ct-social svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   fill: #fff;
   display: block;
 }
-.ct-social-x { background: #000000; }
-.ct-social-linkedin { background: #1F2937; }
-.ct-social-discord { background: #1F2937; }
-.ct-social-github { background: #24292F; }
+.ct-social-x { background: #000; }
+.ct-social-linkedin { background: #0A66C2; }
+.ct-social-discord { background: #5865F2; }
+.ct-social-github { background: #0B1740; }
 
 .ct-contact-row {
   display: flex;
@@ -165,22 +165,20 @@ body {
 }
 
 .ct-icon {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 .ct-icon svg {
-  width: 16px;
-  height: 16px;
-  fill: #fff;
+  width: 20px;
+  height: 20px;
   display: block;
 }
-.ct-icon-mail { background: linear-gradient(135deg, var(--blue-accent), var(--navy)); }
-.ct-icon-chat { background: #EAF0FF; }
-.ct-icon-chat svg { fill: var(--blue-accent); }
+.ct-icon-mail { background: linear-gradient(135deg, #5B6CF0, #7C8BFF); color: #fff; }
+.ct-icon-chat { background: #E9E7FF; color: #6C63F2; }
 
 .ct-texts {
   display: flex;
@@ -188,14 +186,14 @@ body {
 }
 
 .ct-label {
-  font: 400 12px/1 'Montserrat', sans-serif;
-  color: #8A97AE;
+  font: 400 16px/1.2 'Newsreader', serif;
+  color: #5A6178;
   margin: 0 0 2px;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
 }
 
 .ct-link {
-  font: 600 17px/1.2 'Newsreader', serif;
+  font: 400 18px/1.2 'Newsreader', serif;
   color: var(--navy);
   overflow-wrap: anywhere;
 }
@@ -204,7 +202,11 @@ body {
   text-underline-offset: 3px;
 }
 .ct-chevron {
-  font-size: 13px;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  vertical-align: -3px;
+  flex-shrink: 0;
 }
 
 /* Right: contact form */
@@ -281,13 +283,13 @@ body {
   border: none;
   border-radius: 12px;
   padding: 18px 12px;
-  font: 600 15px/1 'Montserrat', sans-serif;
+  font: 400 16px/1 'Newsreader', serif;
   cursor: pointer;
 }
 .ct-submit svg {
-  width: 16px;
-  height: 16px;
-  fill: #fff;
+  width: 18px;
+  height: 18px;
+  color: #fff;
   display: block;
 }
 .ct-submit:hover {
@@ -554,7 +556,7 @@ body {
   letter-spacing: 0.04em;
 }
 .ct-pill-email {
-  font: 600 15px/1 'Montserrat', sans-serif;
+  font: 400 16px/1 'Newsreader', serif;
   color: var(--navy);
 }
 .ct-pill-email:hover {
@@ -761,3 +763,21 @@ body {
     transition: none;
   }
 }
+.ct-contact-card .ct-contact-row { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--card-border); }
+.ct-contact-card .ct-contact-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.ct-contact-card .ct-icon { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; margin-right: 14px; }
+.ct-contact-card .ct-icon svg { width: 20px; height: 20px; display: block; }
+.ct-contact-card .ct-icon-mail { background: linear-gradient(135deg, #5B6CF0, #7C8BFF); color: #fff; }
+.ct-contact-card .ct-icon-chat { background: #E9E7FF; color: #6C63F2; }
+.ct-contact-card .ct-label { font: 400 16px/1.2 'Newsreader', serif; color: #5A6178; letter-spacing: normal; margin: 0 0 2px; }
+.ct-contact-card .ct-link { font: 400 18px/1.2 'Newsreader', serif; color: #0B1740; overflow-wrap: anywhere; }
+
+.ct-contact-card .ct-socials { display: flex; gap: 12px; }
+.ct-contact-card .ct-social { width: 28px; height: 28px; border-radius: 6px; background: #334155; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+.ct-contact-card .ct-social:hover { background: var(--primary-blue); }
+.ct-contact-card .ct-social svg { width: 15px; height: 15px; display: block; fill: currentColor; }
+.ct-contact-card .ct-social-x {}
+.ct-contact-card .ct-social-linkedin {}
+.ct-contact-card .ct-social-discord {}
+.ct-contact-card .ct-social-github {}
+@media (max-width: 1024px) { .ct-contact-card .ct-socials { gap: 4px; } .ct-contact-card .ct-social { width: 28px; height: 28px; } }

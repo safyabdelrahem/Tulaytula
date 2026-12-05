@@ -55,7 +55,7 @@
     /* Clients — "You're in good company" */
     .clients-home {
       background: #ffffff;
-      padding: 16px 0 56px;
+      padding: 28px 0 72px;
       overflow: hidden;
     }
     .clients-home .container {
@@ -75,6 +75,7 @@
     .clients-viewport {
       overflow: hidden;
       width: 100%;
+      padding: 16px 0;
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
       mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     }
@@ -98,20 +99,25 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 72px;
+      height: 96px;
       flex: 0 0 auto;
       transition: transform 0.25s ease, filter 0.25s ease;
     }
     .clients-row a:hover {
-      transform: translateY(-4px) scale(1.06);
+      transform: translateY(-3px) scale(1.04);
       filter: drop-shadow(0 6px 10px rgba(15, 30, 80, 0.12));
     }
     .clients-row img {
-      height: 72px;
+      height: 96px;
       width: auto;
-      max-width: 190px;
+      max-width: 220px;
       object-fit: contain;
       display: block;
+      filter: grayscale(100%);
+      transition: filter 0.25s ease;
+    }
+    .clients-row a:hover img {
+      filter: grayscale(0%);
     }
     @keyframes clients-marquee {
       from { transform: translateX(0); }
@@ -124,8 +130,8 @@
     @media (max-width: 640px) {
       .clients-row { animation-duration: 20s; }
       .clients-group { gap: 40px; padding-right: 40px; }
-      .clients-row a { height: 54px; }
-      .clients-row img { height: 54px; max-width: 140px; }
+      .clients-row a { height: 64px; }
+      .clients-row img { height: 64px; max-width: 160px; }
     }
 
     /* Vision / Expertise */
@@ -856,6 +862,7 @@
         <li><a href="services.html">Services</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="#">Blog</a></li>
+        <li><a href="outsourcing.html">Outsourcing</a></li>
         <li><a href="contact.html">Contact Us</a></li>
       </ul>
 
@@ -886,12 +893,16 @@
             <a href="https://transpiro.be/" target="_blank" rel="noopener" aria-label="Transpiro"><img src="assets/clients/transpiro.png" alt="Transpiro" /></a>
             <a href="#" aria-label="Maison Alzaytoun"><img src="assets/clients/maison.png" alt="Maison Alzaytoun" /></a>
             <a href="#" aria-label="PlusTech"><img src="assets/clients/plustech.png" alt="PlusTech" /></a>
+            <a href="#" aria-label="Client logo"><img src="logo-2.png" alt="Client logo" /></a>
+            <a href="#" aria-label="Client logo"><img src="logo2.png" alt="Client logo" /></a>
           </div>
           <div class="clients-group" aria-hidden="true">
             <a href="https://orientalrestaurant.be/" tabindex="-1" aria-label="Restaurant Oriental"><img src="assets/clients/oriental.png" alt="" /></a>
             <a href="https://transpiro.be/" tabindex="-1" aria-label="Transpiro"><img src="assets/clients/transpiro.png" alt="" /></a>
             <a href="#" tabindex="-1" aria-label="Maison Alzaytoun"><img src="assets/clients/maison.png" alt="" /></a>
             <a href="#" tabindex="-1" aria-label="PlusTech"><img src="assets/clients/plustech.png" alt="" /></a>
+            <a href="#" tabindex="-1" aria-label="Client logo"><img src="logo-2.png" alt="" /></a>
+            <a href="#" tabindex="-1" aria-label="Client logo"><img src="logo2.png" alt="" /></a>
           </div>
         </div>
       </div>
@@ -994,16 +1005,30 @@
       </div>
 
       <div class="tst-stage">
-        <!-- Card 2 — Lavender (decorative, mostly hidden) -->
-        <article class="tst-card tst-card-2 tst-card-decorative" aria-hidden="true">
+        <!-- Card 2 — Lavender -->
+        <article class="tst-card tst-card-2">
           <svg class="tst-quote-icon" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
           <p class="tst-quote">“From planning to delivery, the process was organized and collaborative. The team focused on understanding our business before proposing the right solution.”</p>
+          <div class="tst-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1272e8e0ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=80&q=80" alt="Author avatar" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 fill=%22%23e2e8f0%22 rx=%2220%22/><text x=%2250%25%22 y=%2258%25%22 font-family=%22sans-serif%22 font-size=%2212%22 fill=%22%2364748b%22 text-anchor=%22middle%22 dominant-baseline=%22central%22>JC</text></svg>'" />
+            <div class="tst-author-info">
+              <p class="tst-author-name">Jane Doe</p>
+              <p class="tst-author-role">Tech Partner</p>
+            </div>
+          </div>
         </article>
 
-        <!-- Card 3 — Purple (decorative, partially hidden) -->
-        <article class="tst-card tst-card-3 tst-card-decorative" aria-hidden="true">
+        <!-- Card 3 — Purple -->
+        <article class="tst-card tst-card-3">
           <svg class="tst-quote-icon" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
           <p class="tst-quote">“From planning to delivery, the process was organized and collaborative. The team focused on understanding our business before proposing the right solution.”</p>
+          <div class="tst-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=80&q=80" alt="Author avatar" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 fill=%22%23e2e8f0%22 rx=%2220%22/><text x=%2250%25%22 y=%2258%25%22 font-family=%22sans-serif%22 font-size=%2212%22 fill=%22%2364748b%22 text-anchor=%22middle%22 dominant-baseline=%22central%22>SM</text></svg>'" />
+            <div class="tst-author-info">
+              <p class="tst-author-name">John Smith</p>
+              <p class="tst-author-role">Tech Consultant</p>
+            </div>
+          </div>
         </article>
 
         <!-- Card 1 — Dark Navy -->

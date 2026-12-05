@@ -1,0 +1,200 @@
+/* ========================================
+   TULAYTULA — Outsourcing page
+   ======================================== */
+
+/* Hero section */
+.out-hero {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-image: url('../BG Hero.png');
+  margin-bottom: 48px;
+}
+
+.out-hero .container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 140px 24px 200px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   TULAYTULA — Outsourcing page specialists section
+   Scoped to .specialists-section only — no global selectors
+   ======================================== */
+
+.specialists-section {
+  background: transparent;
+}
+
+/* Section heading scoped to specialists page */
+.specialists-section .out-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.specialists-section .out-section-head h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: #0B1740;
+  margin: 0;
+  font-family: 'Newsreader', serif;
+  font-weight: 400;
+}
+
+/* "Browse All Specialists" BUTTON scoped */
+.specialists-section .out-browse-btn {
+  font-family: 'Newsreader', serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #0B1740;
+  background: #ffffff;
+  border: 1px solid #E5E8F0;
+  border-radius: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  outline: none;
+  white-space: nowrap;
+}
+
+.specialists-section .out-browse-btn:hover {
+  border-color: var(--primary-blue);
+  background: var(--bg-lighter);
+}
+
+.specialists-section .out-browse-btn:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+/* Briefcase icon (data URI) – 14px, scoped */
+.specialists-section .out-browse-btn .briefcase-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: inline-block;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230B1740'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v7h2V5h4v7h2V5h4zM16 5h4v2h-4V5zm3 3h2v5h-2V8zM9 8h2v5H9V8zm6-4H9v5h2V4zm3 6h2v7h-2v-7zm3-7l-2.7 2.7L13 5l2.3 3H10l2.8 2.8-1.4 1.4L15 6l2.1 3h2v2h-2v-2z'/%3E%3C/svg") center / contain no-repeat;
+}
+
+/* 2-column grid with tight gap, right column offset 12px */
+.specialists-section .out-specialist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+  align-items: start;
+}
+
+/* Right column items offset downward by 12px */
+.specialists-section .out-specialist-grid > .specialist-card:nth-child(2n) {
+  margin-top: 12px;
+}
+
+/* CARD: compact, no border/shadow, background #F7F8FC */
+.specialists-section .specialist-card {
+  background: #F7F8FC;
+  border: none;
+  box-shadow: none;
+  border-radius: 32px;
+  padding: 30px;
+}
+
+/* Title: serif, ~22px, navy #0B1740, normal weight */
+.specialists-section .specialist-card h3 {
+  font-family: 'Newsreader', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #0B1740;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+/* Description: serif font, ~14px, line-height ~1.7, color #5A6178, max-width ~420px */
+.specialists-section .specialist-card p {
+  font-family: 'Newsreader', serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #5A6178;
+  margin: 0;
+  max-width: 420px;
+}
+
+/* TAGS PILL: white rounded pill, inline-flex, width: fit-content */
+.specialists-section .spec-tagpill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1px;
+  margin-top: 16px;
+  padding: 6px 8px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  width: fit-content;
+}
+
+/* each tag: serif font, ~14px, slate color, padding ~6px 10px */
+.specialists-section .spec-tagpill .tag {
+  font-family: 'Newsreader', serif;
+  font-size: 14px;
+  color: #5A6178;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: transparent;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* tags separated by thin 1px vertical dividers (light gray) */
+.specialists-section .spec-tagpill .tag + .tag {
+  border-left: 1px solid #a0a4a8;
+  margin-left: 2px;
+}
+
+/* the FIRST tag is highlighted: solid orange background #FFA800, white text, border-radius ~10px */
+.specialists-section .spec-tagpill .tag:first-child {
+  background: #FFA800;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .specialists-section .out-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .specialists-section .out-specialist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .specialists-section .out-specialist-grid > .specialist-card:nth-child(2n) {
+    margin-top: 0;
+  }
+
+  .specialists-section .spec-tagpill {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .specialists-section .out-hero .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
